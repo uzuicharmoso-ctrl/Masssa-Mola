@@ -335,3 +335,80 @@ tbody tr:not(.empty-row):hover { background: rgba(139,92,246,.1); }
   .ticker-track { animation: none; }
   .button:hover, .media-placeholder:hover, .limitation-card:hover { transform: none; }
 }
+
+/* Conteúdo integral do relatório experimental */
+.report-cover {
+  min-height: 390px;
+  padding: 24px;
+  border: 1px solid var(--line-bright);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(91,33,182,.18), rgba(255,255,255,.02));
+  box-shadow: 0 28px 90px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.06);
+}
+.cover-course { margin: 46px 0 28px; color: var(--muted); line-height: 1.8; }
+.student-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.student-list li { font: 600 11px/1.5 var(--mono); }
+.student-list strong { color: var(--accent-light); }
+.cover-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 44px; padding-top: 15px; border-top: 1px solid var(--line); color: var(--subtle); font: 8px var(--mono); }
+.report-section { padding-top: clamp(72px, 9vw, 112px); padding-bottom: 0; }
+.prose-card { padding: clamp(24px, 4vw, 42px); border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008)), var(--panel); }
+.prose-card p { max-width: 980px; margin-bottom: 1.15em; color: #d6d3df; font-size: 1.02rem; line-height: 1.9; }
+.prose-card h3 { margin: 28px 0 12px; color: #fff; font-size: 1.28rem; }
+.prose-card h4 { margin: 22px 0 10px; color: #edeaff; font-size: 1.05rem; }
+.question-block { margin-top: 26px; padding: 20px 22px; border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: rgba(139,92,246,.09); }
+.question-block p { margin: 7px 0 0; color: #fff; font-weight: 600; }
+.equation-display { margin: 18px 0 22px; padding: 18px 20px; border: 1px solid var(--line-bright); border-radius: 10px; background: rgba(139,92,246,.09); color: var(--accent-light); font: 600 clamp(1.05rem, 2.2vw, 1.35rem)/1.7 var(--mono); text-align: center; }
+.report-list { margin: 12px 0 20px; color: #d6d3df; }
+.numbered-report { margin: 14px 0 20px; padding-left: 24px; color: #d6d3df; line-height: 1.85; }
+.numbered-report li { margin: 9px 0; padding-left: 5px; }
+.fixed-values { margin: 18px 0; color: var(--muted); line-height: 1.75; }
+
+.carousel { position: relative; margin: 16px 0 24px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: rgba(20,16,38,.72); }
+.carousel-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel-track::-webkit-scrollbar { display: none; }
+.carousel-slide { position: relative; min-width: 100%; height: clamp(280px, 44vw, 520px); margin: 0; overflow: hidden; scroll-snap-align: start; border-radius: 9px; background: radial-gradient(ellipse at center, rgba(91,33,182,.24), rgba(10,8,20,.9)); }
+.carousel-slide img, .carousel-slide video { width: 100%; height: 100%; object-fit: contain; }
+.carousel-slide .media-placeholder {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 9px;
+  background:
+    radial-gradient(ellipse at center, rgba(91,33,182,.16), transparent 58%),
+    linear-gradient(145deg, rgba(255,255,255,.018), rgba(255,255,255,.004));
+}
+.carousel-slide figcaption { position: absolute; right: 12px; bottom: 12px; max-width: calc(100% - 24px); padding: 7px 10px; border: 1px solid var(--line-bright); border-radius: 99px; background: rgba(7,5,16,.82); color: var(--muted); font: 8px var(--mono); }
+.slide-placeholder { display: grid; height: 100%; place-items: center; border: 1px dashed rgba(168,85,247,.35); color: var(--subtle); font: 10px var(--mono); }
+.carousel-controls { display: flex; align-items: center; justify-content: center; gap: 16px; padding-top: 10px; }
+.carousel-controls button { width: 38px; height: 38px; border: 1px solid var(--line-bright); border-radius: 50%; background: rgba(139,92,246,.12); color: #fff; cursor: pointer; font-size: 22px; line-height: 1; }
+.carousel-controls button:hover { background: rgba(139,92,246,.28); }
+.carousel-position { min-width: 48px; color: var(--accent-light); font: 9px var(--mono); text-align: center; }
+
+.experiment-block { margin: 18px 0 28px; padding: clamp(20px, 3.3vw, 38px); border: 1px solid var(--line); border-radius: 15px; background: linear-gradient(140deg, rgba(91,33,182,.08), transparent 30%), var(--panel); }
+.experiment-title { display: flex; align-items: end; justify-content: space-between; gap: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.experiment-title h3 { margin: 8px 0 0; font-size: clamp(1.35rem, 3vw, 1.85rem); }
+.variable-mark { color: var(--accent-light); font: 18px var(--mono); }
+.chart-placeholder-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 14px; }
+.chart-placeholder { position: relative; min-height: 280px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(20,16,38,.72); }
+.chart-placeholder strong { display: block; margin: 8px 0 4px; font: 600 1.15rem var(--display); }
+.chart-placeholder-single { min-height: 320px; }
+.chart-skeleton { position: absolute; right: 18px; bottom: 18px; left: 18px; height: 52%; border-right: 1px solid var(--line-bright); border-bottom: 1px solid var(--line-bright); background: linear-gradient(150deg, transparent 47%, rgba(192,132,252,.18) 48%, rgba(192,132,252,.18) 49%, transparent 50%), linear-gradient(to top, rgba(139,92,246,.12), transparent); }
+.conclusion-card { border-color: rgba(192,132,252,.35); }
+.conclusion-values { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin: 24px 0; }
+.conclusion-values div { padding: 18px; border: 1px solid var(--line); border-radius: 10px; background: rgba(139,92,246,.08); }
+.conclusion-values strong { display: block; margin-top: 8px; color: #fff; }
+.bom-trabalho { margin-top: 28px; color: var(--accent-light); font-size: 1.2rem !important; }
+.adaptado { color: var(--subtle) !important; font-size: .9rem !important; }
+
+@media (max-width: 680px) {
+  .report-cover { min-height: 350px; }
+  .cover-course { margin-top: 30px; }
+  .cover-footer { flex-direction: column; }
+  .prose-card { padding: 20px 16px; }
+  .prose-card p { font-size: .96rem; }
+  .experiment-title { align-items: flex-start; }
+  .variable-mark { display: none; }
+  .carousel-slide { height: 260px; }
+  .chart-placeholder-grid { grid-template-columns: 1fr; }
+  .chart-placeholder { min-height: 220px; }
+  .conclusion-values { grid-template-columns: 1fr; }
+}

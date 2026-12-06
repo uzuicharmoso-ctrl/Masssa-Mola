@@ -187,9 +187,8 @@ function makeScene(element, type) {
 
   const instances = [];
   if (type === "comparison") {
-    // PREENCHER: troque estes cinco valores pelos k (N/m) identificados no experimento.
-    const springConstants = [3, 5, 8, 12, 18];
-    const massKg = 0.45;
+    const springConstants = [2.25, 3.00, 5.30, 9.81, 15.00];
+    const massKg = 0.0602;
     const spacing = 0.92;
     springConstants.forEach((springConstant, index) => {
       const x = (index - (springConstants.length - 1) / 2) * spacing;
@@ -222,10 +221,12 @@ function makeScene(element, type) {
 const heroElement = document.querySelector('[data-three-scene="hero"]');
 const comparisonElement = document.querySelector('[data-three-scene="comparison"]');
 const simulatorElement = document.querySelector('[data-three-scene="simulator"]');
-const heroScene = makeScene(heroElement, "hero");
-const comparisonScene = makeScene(comparisonElement, "comparison");
-const simulatorScene = makeScene(simulatorElement, "simulator");
-sceneInstances.push(heroScene, comparisonScene, simulatorScene);
+const heroScene = heroElement ? makeScene(heroElement, "hero") : null;
+const comparisonScene = comparisonElement ? makeScene(comparisonElement, "comparison") : null;
+const simulatorScene = simulatorElement ? makeScene(simulatorElement, "simulator") : null;
+[heroScene, comparisonScene, simulatorScene].forEach((scene) => {
+  if (scene) sceneInstances.push(scene);
+});
 
 const sliders = {
   mass: document.querySelector("#mass-slider"),
@@ -282,6 +283,7 @@ function updateSimulator() {
   outputs.tenPeriods.textContent = `${numberFormat(period * 10)} s`;
   Object.values(sliders).forEach(updateRangeFill);
 
+  if (!simulatorScene) return;
   const active = simulatorScene.instances[0];
   active.massKg = massKg;
   active.springConstant = springConstant;
@@ -431,3 +433,28 @@ if (window.gsap && window.ScrollTrigger && !window.matchMedia("(prefers-reduced-
     });
   });
 }
+
+// Navega os carrosséis por rolagem horizontal e mantém o indicador sincronizado.
+document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+  const track = carousel.querySelector(".carousel-track");
+  const slides = Array.from(track.querySelectorAll(".carousel-slide"));
+  const position = carousel.querySelector("[data-position]");
+  let current = 0;
+
+  const updatePosition = () => {
+    if (!slides.length) return;
+    current = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+    current = Math.max(0, Math.min(slides.length - 1, current));
+    if (position) position.textContent = `${current + 1} / ${slides.length}`;
+  };
+
+  const goTo = (index) => {
+    current = (index + slides.length) % slides.length;
+    slides[current].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+    if (position) position.textContent = `${current + 1} / ${slides.length}`;
+  };
+
+  carousel.querySelector("[data-prev]")?.addEventListener("click", () => goTo(current - 1));
+  carousel.querySelector("[data-next]")?.addEventListener("click", () => goTo(current + 1));
+  track.addEventListener("scroll", updatePosition, { passive: true });
+});
