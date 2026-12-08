@@ -10,9 +10,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" defer></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "\\[", right: "\\]", display: true },
+            { left: "\\(", right: "\\)", display: false }
+          ],
+          throwOnError: false
+        });
+      });
+    </script>
     <script type="importmap">
       {
         "imports": {
@@ -50,26 +65,28 @@
           <p class="hero-lede">Movimento Harmônico Simples (MHS).</p>
           <div class="hero-actions">
             <a class="button button-light" href="#introducao">Ler o relatório <span aria-hidden="true">↓</span></a>
-            <span class="hero-note">IFMS — CAMPUS TRÊS LAGOAS · 1º ANO TÉCNICO INTEGRADO EM INFORMÁTICA</span>
           </div>
           <div class="hero-equation">
             <span class="micro-label">PERÍODO DO OSCILADOR</span>
-            <span class="equation">T = 2π<span class="radical">√<span>m / k</span></span></span>
+            <span class="equation">\(T = 2\pi\sqrt{\frac{m}{k}}\)</span>
             <span class="equation-caption">Projeto Experimental — Três Lagoas/MS.</span>
           </div>
         </div>
-        <aside class="hero-visual report-cover reveal" aria-label="Identificação do relatório e mola 3D principal">
-          <div class="visual-topline"><span>IFMS — CAMPUS TRÊS LAGOAS</span><span class="mono">2026</span></div>
-          <p class="cover-course"><strong>CURSO:</strong> 1º Ano Técnico Integrado em Informática</p>
+        <aside class="hero-visual report-cover reveal" aria-label="Simulação 3D principal do sistema massa-mola">
+          <div class="visual-topline"><span>SIMULAÇÃO 3D · SISTEMA MASSA-MOLA</span><span class="mono">2026</span></div>
           <div class="three-stage hero-stage" data-three-scene="hero" aria-label="Mola 3D principal"><div class="stage-fallback">Carregando mola 3D…</div></div>
-          <ol class="student-list">
-            <li><strong>INTEGRANTE 1:</strong> GUILHERME GENEROSO DE CAMARGO</li>
-            <li><strong>INTEGRANTE 2:</strong> ARTHUR GIUZEPPE DIAS</li>
-            <li><strong>INTEGRANTE 3:</strong> MATHEUS PEREIRA DA SILVA</li>
-            <li><strong>INTEGRANTE 4:</strong> CARLOS EDUARDO RODRIGUES PENHALVER</li>
-          </ol>
           <div class="cover-footer"><span>TRABALHO EXPERIMENTAL — MHS</span><span>IFMS</span></div>
         </aside>
+      </section>
+      <section class="institution-strip section-shell" aria-label="Identificação institucional e integrantes">
+        <div class="institution-detail"><span class="micro-label">INSTITUIÇÃO</span><strong>IFMS — Campus Três Lagoas</strong></div>
+        <div class="institution-detail"><span class="micro-label">CURSO</span><strong>1º Ano Técnico Integrado em Informática</strong></div>
+        <ol class="student-list">
+          <li><strong>INTEGRANTE 1:</strong> GUILHERME GENEROSO DE CAMARGO</li>
+          <li><strong>INTEGRANTE 2:</strong> ARTHUR GIUZEPPE DIAS</li>
+          <li><strong>INTEGRANTE 3:</strong> MATHEUS PEREIRA SILVA</li>
+          <li><strong>INTEGRANTE 4:</strong> CARLOS EDUARDO RODRIGUES PENHALVER</li>
+        </ol>
       </section>
 
       <!-- SEÇÃO 2 — INTRODUÇÃO E FUNDAMENTAÇÃO TEÓRICA -->
@@ -81,7 +98,7 @@
         <article class="prose-card reveal">
           <p>Um sistema massa-mola vertical consiste em um corpo de massa <i>m</i> suspenso por uma mola helicoidal de constante elástica <i>k</i> e massa desprezível. Quando afastado de sua posição de equilíbrio estático por uma deformação inicial <i>A</i><sub>0</sub> (dentro do regime elástico) e liberado a partir do repouso, o sistema executa um movimento oscilatório periódico caracterizado como Movimento Harmônico Simples (MHS).</p>
           <p>O período de oscilação (<i>T</i>) corresponde ao tempo necessário para que o conjunto complete um ciclo inteiro de ida e volta. O modelo físico-teórico prevê que o período depende exclusivamente da massa suspensa (<i>m</i>) e da constante elástica da mola (<i>k</i>), sendo independente da amplitude inicial de soltura (<i>A</i><sub>0</sub>), fenômeno conhecido como propriedade de isocronismo das oscilações harmônicas.</p>
-          <p>Este projeto investiga essas relações por meio de medições sistemáticas do tempo para 10 oscilações completas (<i>t</i><sub>10</sub>) em três etapas independentes de isolamento de variáveis, construção de gráficos diretos e linearizados (<i>T</i> × <i>m</i>, <i>T</i><sup>2</sup> × <i>m</i>, <i>T</i> × <i>k</i>, <i>T</i><sup>2</sup> × 1/<i>k</i> e <i>T</i><sub>A<sub>0</sub></sub>/<i>T</i><sub>0</sub> × <i>A</i><sub>0</sub>), e determinação quantitativa experimental da constante elástica <i>k</i> e da massa <i>m</i>.</p>
+          <p>Este projeto investiga essas relações por meio de medições sistemáticas do tempo para 10 oscilações completas (<i>t</i><sub>10</sub>) em três etapas independentes de isolamento de variáveis, construção de gráficos diretos e linearizados (\(T \times m\), \(T^2 \times m\), \(T \times k\), \(T^2 \times \frac{1}{k}\) e \(\frac{T_{A_0}}{T_0} \times A_0\)), e determinação quantitativa experimental da constante elástica <i>k</i> e da massa <i>m</i>.</p>
           <aside class="question-block"><span class="micro-label">PERGUNTA INVESTIGATIVA</span><p>Como é que a massa suspensa (<i>m</i>), a constante elástica da mola (<i>k</i>) e a amplitude inicial de soltura (<i>A</i><sub>0</sub>) afetam o período de oscilação de um sistema massa-mola vertical, e de que forma podemos determinar experimentalmente os parâmetros físicos <i>k</i> e <i>m</i> por meio de linearização gráfica?</p></aside>
         </article>
       </section>
@@ -91,29 +108,29 @@
         <article class="prose-card reveal">
           <h3>Movimento Harmônico Simples (MHS) e Lei de Hooke</h3>
           <p>Quando uma mola helicoidal sofre uma deformação <i>x</i> a partir da sua posição de equilíbrio estático, surge uma força elástica restauradora proporcional ao deslocamento e em sentido oposto a ele, descrita pela Lei de Hooke:</p>
-          <div class="equation-display"><i>F</i><sub>restauradora</sub> = −<i>k</i>·<i>x</i></div>
-          <p>Aplicando a Segunda Lei de Newton (<i>F</i> = <i>m</i>·<i>a</i>), obtém-se a equação fundamental do Movimento Harmônico Simples:</p>
-          <div class="equation-display"><i>m</i>·<i>a</i> = −<i>k</i>·<i>x</i> ⇒ <i>a</i> = −(<i>k</i>/<i>m</i>)<i>x</i> = −ω²<i>x</i></div>
-          <p>Onde ω = √(<i>k</i>/<i>m</i>) representa a frequência angular natural do oscilador.</p>
+          <div class="equation-display">\[F_{\text{restauradora}} = -kx\]</div>
+          <p>Aplicando a Segunda Lei de Newton (\(F = ma\)), obtém-se a equação fundamental do Movimento Harmônico Simples:</p>
+          <div class="equation-display">\[ma = -kx \Rightarrow a = -\frac{k}{m}x = -\omega^2x\]</div>
+          <p>Onde \(\omega = \sqrt{\frac{k}{m}}\) representa a frequência angular natural do oscilador.</p>
           <h3>Período de Oscilação (<i>T</i>)</h3>
-          <p>Sabendo que o período de oscilação relaciona-se com a frequência angular por <i>T</i> = 2π/ω, substitui-se ω para obter a equação teórica do período de um sistema massa-mola:</p>
-          <div class="equation-display"><i>T</i> = 2π√(<i>m</i>/<i>k</i>)</div>
+          <p>Sabendo que o período de oscilação relaciona-se com a frequência angular por \(T = \frac{2\pi}{\omega}\), substitui-se ω para obter a equação teórica do período de um sistema massa-mola:</p>
+          <div class="equation-display">\[T = 2\pi\sqrt{\frac{m}{k}}\]</div>
           <p>Esta expressão demonstra que, dentro do limite elástico da mola:</p>
           <ul class="check-list report-list">
-            <li>O período <i>T</i> é diretamente proporcional à raiz quadrada da massa suspensa (<i>T</i> ∝ √<i>m</i>).</li>
-            <li>O período <i>T</i> é inversamente proporcional à raiz quadrada da constante elástica (<i>T</i> ∝ 1/√<i>k</i>).</li>
+            <li>O período <i>T</i> é diretamente proporcional à raiz quadrada da massa suspensa (\(T \propto \sqrt{m}\)).</li>
+            <li>O período <i>T</i> é inversamente proporcional à raiz quadrada da constante elástica (\(T \propto \frac{1}{\sqrt{k}}\)).</li>
             <li>O período <i>T</i> independe da amplitude inicial <i>A</i><sub>0</sub> (isocronismo).</li>
           </ul>
           <h3>Linearização da Equação para Análise Gráfica</h3>
           <p>Elevando-se ambos os membros da equação do período ao quadrado, obtém-se a relação linearizada:</p>
-          <div class="equation-display"><i>T</i><sup>2</sup> = (4π²/<i>k</i>)·<i>m</i></div>
-          <p>Esta equação permite duas análises lineares distintas (<i>y</i> = <i>a</i>·<i>x</i> + <i>b</i>):</p>
+          <div class="equation-display">\[T^2 = \left(\frac{4\pi^2}{k}\right)m\]</div>
+          <p>Esta equação permite duas análises lineares distintas (\(y = ax + b\)):</p>
           <ol class="numbered-report">
-            <li><strong>Gráfico <i>T</i><sup>2</sup> × <i>m</i> (com <i>k</i> fixo):</strong> O coeficiente angular (gradiente) da reta ajustada vale gradiente<sub>1</sub> = 4π²/<i>k</i>, permitindo extrair a constante elástica experimental por: <i>k</i><sub>exp</sub> = 4π²/gradiente<sub>1</sub>.</li>
-            <li><strong>Gráfico <i>T</i><sup>2</sup> × 1/<i>k</i> (com <i>m</i> fixo):</strong> O coeficiente angular da reta ajustada vale gradiente<sub>2</sub> = 4π²<i>m</i>, permitindo extrair a massa experimental por: <i>m</i><sub>exp</sub> = gradiente<sub>2</sub>/4π².</li>
+            <li><strong>Gráfico <i>T</i><sup>2</sup> × <i>m</i> (com <i>k</i> fixo):</strong> O coeficiente angular (gradiente) da reta ajustada vale \( \text{gradiente}_1 = \frac{4\pi^2}{k} \), permitindo extrair a constante elástica experimental por: \(k_{\text{exp}} = \frac{4\pi^2}{\text{gradiente}_1}\).</li>
+            <li><strong>Gráfico <i>T</i><sup>2</sup> × 1/<i>k</i> (com <i>m</i> fixo):</strong> O coeficiente angular da reta ajustada vale \(\text{gradiente}_2 = 4\pi^2m\), permitindo extrair a massa experimental por: \(m_{\text{exp}} = \frac{\text{gradiente}_2}{4\pi^2}\).</li>
           </ol>
           <h3>Limitações do Modelo Utilizado</h3>
-          <p>O modelo ideal assume que a mola possui massa desprezível, que sua resposta permanece perfeitamente linear (Lei de Hooke), que o movimento ocorre estritamente no eixo vertical e que não há forças dissipativas como a resistência do ar.</p>
+          <p>O modelo ideal assume que a mola possui massa desprezível, que sua resposta permanece perfeitamente linear (Lei de Hooke, \(F = -kx\)), que o movimento ocorre estritamente no eixo vertical e que não há forças dissipativas como a resistência do ar.</p>
         </article>
       </section>
 
@@ -123,12 +140,12 @@
         <article class="prose-card reveal">
           <h3>C. Arranjo Experimental</h3>
           <p>O arranjo experimental consiste em um suporte metálico vertical rígido fixado à bancada por meio de ventosas/contrapeso para evitar tombamento durante as oscilações. Na extremidade superior da haste suspende-se a mola helicoidal de constante elástica <i>k</i>, acoplada a um conjunto de massas aferidas (<i>m</i>) em sua extremidade inferior.</p>
-          <p>Para minimizar o erro de reação manual e a paralaxe, posicionou-se um marcador fiducial (fita adesiva) na régua milimetrada vertical exatamente na posição de equilíbrio estático do sistema, ponto onde a massa atinge sua velocidade máxima. A medição temporal é feita registrando-se o intervalo de 10 oscilações completas (<i>t</i><sub>10</sub>), obtendo-se o período individual por <i>T</i> = <i>t</i><sub>médio</sub>/10.</p>
+          <p>Para minimizar o erro de reação manual e a paralaxe, posicionou-se um marcador fiducial (fita adesiva) na régua milimetrada vertical exatamente na posição de equilíbrio estático do sistema, ponto onde a massa atinge sua velocidade máxima. A medição temporal é feita registrando-se o intervalo de 10 oscilações completas (<i>t</i><sub>10</sub>), obtendo-se o período individual por \(T = \frac{t_{\text{médio}}}{10}\).</p>
         </article>
 
         <div class="carousel" data-carousel aria-label="Fotos e vídeos da bancada experimental">
           <div class="carousel-track">
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon" aria-hidden="true">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 01 — Metodologia ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
+            <figure class="carousel-slide"><img src="img/dados/metodologia-montagem.png" alt="Integrantes realizando uma medição no sistema massa-mola montado no laboratório."><figcaption>Montagem experimental do sistema massa-mola no laboratório.</figcaption></figure>
             <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon" aria-hidden="true">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 02 — Metodologia ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
             <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon" aria-hidden="true">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 03 — Metodologia ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
           </div>
@@ -153,24 +170,24 @@
           </tbody></table></div>
           <h3>E. Variáveis do Experimento</h3>
           <div class="table-scroll"><table><thead><tr><th>Etapa Experimental</th><th>Variável independente</th><th>Variável dependente</th><th>Variáveis controladas</th></tr></thead><tbody>
-            <tr><td>Etapa 1</td><td>Massa suspensa <i>m</i> (kg)</td><td>Período <i>T</i> (s) e <i>T</i><sup>2</sup> (s²)</td><td>Constante <i>k</i> = 2,25 N/m; Amplitude <i>A</i><sub>0</sub> = 0,03 m</td></tr>
-            <tr><td>Etapa 2</td><td>Constante elástica <i>k</i> (N/m)</td><td>Período <i>T</i> (s) e <i>T</i><sup>2</sup> (s²)</td><td>Massa <i>m</i> = 0,0602 kg; Amplitude <i>A</i><sub>0</sub> = 0,03 m</td></tr>
-            <tr><td>Etapa 3</td><td>Amplitude inicial <i>A</i><sub>0</sub> (m)</td><td>Período <i>T</i> (s) e razão <i>T</i><sub>A<sub>0</sub></sub>/<i>T</i><sub>0</sub></td><td>Massa <i>m</i> = 0,0414 kg; Constante <i>k</i> = 2,25 N/m</td></tr>
+            <tr><td>Etapa 1</td><td>Massa suspensa \(m\) (kg)</td><td>Período \(T\) (s) e \(T^2\) (s²)</td><td>Constante \(k = 2{,}25\ \mathrm{N/m}\); Amplitude \(A_0 = 0{,}03\ \mathrm{m}\)</td></tr>
+            <tr><td>Etapa 2</td><td>Constante elástica \(k\) (N/m)</td><td>Período \(T\) (s) e \(T^2\) (s²)</td><td>Massa \(m = 0{,}0602\ \mathrm{kg}\); Amplitude \(A_0 = 0{,}03\ \mathrm{m}\)</td></tr>
+            <tr><td>Etapa 3</td><td>Amplitude inicial \(A_0\) (m)</td><td>Período \(T\) (s) e razão \(\frac{T_{A_0}}{T_0}\)</td><td>Massa \(m = 0{,}0414\ \mathrm{kg}\); Constante \(k = 2{,}25\ \mathrm{N/m}\)</td></tr>
           </tbody></table></div>
           <h3>F. Procedimento Experimental</h3>
           <h4>F.1 Preparação</h4>
-          <ol class="numbered-report"><li>Fixar firmemente a haste vertical à bancada por meio das ventosas, assegurando estabilidade mecânica.</li><li>Suspender a mola escolhida no suporte e acoplar a massa aferida inicial, aguardando o repouso para marcar a posição de equilíbrio estático (<i>x</i> = 0) com o marcador fiducial na régua.</li></ol>
+          <ol class="numbered-report"><li>Fixar firmemente a haste vertical à bancada por meio das ventosas, assegurando estabilidade mecânica.</li>          <li>Suspender a mola escolhida no suporte e acoplar a massa aferida inicial, aguardando o repouso para marcar a posição de equilíbrio estático (\(x = 0\)) com o marcador fiducial na régua.</li></ol>
           <h4>F.2 Coleta de dados</h4>
           <ol class="numbered-report" start="3">
-            <li><strong>Etapa 1 (Variação de Massa):</strong> Mantendo <i>k</i> = 2,25 N/m e <i>A</i><sub>0</sub> = 0,03 m fixos, testar 5 massas distintas (0,0226 kg a 0,0602 kg). Puxar a massa verticalmente até 3,0 cm abaixo do equilíbrio, soltar sem impulso e cronometrar 10 oscilações completas (<i>t</i><sub>10</sub>) por 5 vezes independentes (<i>t</i><sub>1</sub> a <i>t</i><sub>5</sub>).</li>
-            <li><strong>Etapa 2 (Variação da Constante Elástica):</strong> Fixando <i>m</i> = 0,0602 kg e <i>A</i><sub>0</sub> = 0,03 m, substituir a mola por 5 modelos distintos (<i>k</i> = 2,25; 9,81; 5,30; 15,00 e 3,00 N/m), repetindo 5 cronometragens de 10 oscilações para cada mola.</li>
-            <li><strong>Etapa 3 (Variação da Amplitude):</strong> Fixando <i>m</i> = 0,0414 kg e <i>k</i> = 2,25 N/m, variar a deformação inicial em 5 níveis (<i>A</i><sub>0</sub> = 0,02; 0,04; 0,06; 0,08 e 0,10 m), realizando 5 medições de 10 oscilações para cada amplitude.</li>
+            <li><strong>Etapa 1 (Variação de Massa):</strong> Mantendo \(k = 2{,}25\ \mathrm{N/m}\) e \(A_0 = 0{,}03\ \mathrm{m}\) fixos, testar 5 massas distintas (0,0226 kg a 0,0602 kg). Puxar a massa verticalmente até 3,0 cm abaixo do equilíbrio, soltar sem impulso e cronometrar 10 oscilações completas (<i>t</i><sub>10</sub>) por 5 vezes independentes (<i>t</i><sub>1</sub> a <i>t</i><sub>5</sub>).</li>
+            <li><strong>Etapa 2 (Variação da Constante Elástica):</strong> Fixando \(m = 0{,}0602\ \mathrm{kg}\) e \(A_0 = 0{,}03\ \mathrm{m}\), substituir a mola por 5 modelos distintos (\(k = 2{,}25;\ 9{,}81;\ 5{,}30;\ 15{,}00\ \mathrm{e}\ 3{,}00\ \mathrm{N/m}\)), repetindo 5 cronometragens de 10 oscilações para cada mola.</li>
+            <li><strong>Etapa 3 (Variação da Amplitude):</strong> Fixando \(m = 0{,}0414\ \mathrm{kg}\) e \(k = 2{,}25\ \mathrm{N/m}\), variar a deformação inicial em 5 níveis (\(A_0 = 0{,}02;\ 0{,}04;\ 0{,}06;\ 0{,}08;\ 0{,}10\ \mathrm{m}\)), realizando 5 medições de 10 oscilações para cada amplitude.</li>
           </ol>
           <h4>F.3 Precauções e segurança</h4>
           <ol class="numbered-report" start="6"><li>Não exceder o limite elástico das molas nem utilizar massas excessivas que possam soltar-se do gancho.</li><li>Manter os pés afastados da projeção vertical das massas suspensas.</li><li>Descartar e reiniciar qualquer medição que apresente oscilações laterais/pendulares ou dispersão superior a 10% do valor médio.</li></ol>
           <h4>F.4 Experimentos preliminares</h4>
           <p>Antes da coleta definitiva, realizar ensaios para:</p>
-          <ul class="check-list report-list"><li>Testar a estabilidade da fixação do suporte na bancada (ventosas) e a firmeza do engate da mola e das massas para evitar solturas ou vibrações durante o movimento.</li><li>Verificar se a amplitude máxima escolhida (<i>A</i><sub>0</sub> = 10 cm) permanece dentro do regime elástico sem que a mola fique frouxa no ponto superior da oscilação.</li><li>Treinar a contagem sincronizada de 10 oscilações com o disparo do cronômetro para reduzir o erro sistemático de reação humana.</li></ul>
+          <ul class="check-list report-list"><li>Testar a estabilidade da fixação do suporte na bancada (ventosas) e a firmeza do engate da mola e das massas para evitar solturas ou vibrações durante o movimento.</li><li>Verificar se a amplitude máxima escolhida (\(A_0 = 10\ \mathrm{cm}\)) permanece dentro do regime elástico sem que a mola fique frouxa no ponto superior da oscilação.</li><li>Treinar a contagem sincronizada de 10 oscilações com o disparo do cronômetro para reduzir o erro sistemático de reação humana.</li></ul>
         </article>
       </section>
 
@@ -179,7 +196,7 @@
         <div class="section-heading reveal"><div><div class="eyebrow"><span class="section-number">G.1</span> RESULTADOS EXPERIMENTAIS</div><h2>Dados por<br><em>variável.</em></h2></div></div>
         <section class="experiment-block reveal" id="massa">
           <div class="experiment-title"><div><span class="card-index">ETAPA 1</span><h3>Dependência com a Massa — <i>m</i></h3></div><span class="variable-mark">m <span>→</span> T</span></div>
-          <p class="fixed-values">Tabela 1 — Etapa 1: Dependência com a Massa do Corpo Suspenso (<i>m</i>)<br>Parâmetros Fixos: <i>A</i><sub>0</sub> = 0,03 m | <i>k</i> = 2,25 N/m</p>
+          <p class="fixed-values">Tabela 1 — Etapa 1: Dependência com a Massa do Corpo Suspenso (<i>m</i>)<br>Parâmetros Fixos: \(A_0 = 0{,}03\ \mathrm{m}\) | \(k = 2{,}25\ \mathrm{N/m}\)</p>
           <div class="table-scroll"><table><thead><tr><th>Ensaio</th><th>Massa m (kg)</th><th>t1 (s)</th><th>t2 (s)</th><th>t3 (s)</th><th>t4 (s)</th><th>t5 (s)</th><th>Dispersão (s)</th><th>Tempo Médio (10 osc.)</th><th>Período T (s)</th><th>T² (s²)</th></tr></thead><tbody>
             <tr><td>1</td><td>0,0226</td><td>6,29</td><td>6,36</td><td>6,22</td><td>6,30</td><td>6,35</td><td>0,14</td><td>6,304</td><td>0,6304</td><td>0,3974</td></tr>
             <tr><td>2</td><td>0,0320</td><td>7,15</td><td>7,20</td><td>7,18</td><td>7,21</td><td>7,13</td><td>0,08</td><td>7,174</td><td>0,7174</td><td>0,5147</td></tr>
@@ -196,7 +213,7 @@
 
         <section class="experiment-block reveal" id="constante">
           <div class="experiment-title"><div><span class="card-index">ETAPA 2</span><h3>Dependência com a Constante Elástica — <i>k</i></h3></div><span class="variable-mark">k <span>→</span> T</span></div>
-          <p class="fixed-values">Tabela 2 — Etapa 2: Dependência com a Constante Elástica da Mola (<i>k</i>)<br>Parâmetros Fixos: <i>m</i> = 0,0602 kg | <i>A</i><sub>0</sub> = 0,03 m</p>
+          <p class="fixed-values">Tabela 2 — Etapa 2: Dependência com a Constante Elástica da Mola (<i>k</i>)<br>Parâmetros Fixos: \(m = 0{,}0602\ \mathrm{kg}\) | \(A_0 = 0{,}03\ \mathrm{m}\)</p>
           <div class="comparison-heading"><span class="micro-label">SIMULAÇÃO 3D COMPARATIVA</span><span class="mono">5 MOLAS REAIS</span></div>
           <div class="comparison-stage three-stage" data-three-scene="comparison" aria-label="Comparação 3D das cinco molas reais"><div class="stage-fallback">Carregando comparação 3D…</div></div>
           <div class="spring-labels"><span>2,25 N/m</span><span>3,00 N/m</span><span>5,30 N/m</span><span>9,81 N/m</span><span>15,00 N/m</span></div>
@@ -216,7 +233,7 @@
 
         <section class="experiment-block reveal" id="amplitude">
           <div class="experiment-title"><div><span class="card-index">ETAPA 3</span><h3>Dependência com a Amplitude Inicial — <i>A</i><sub>0</sub></h3></div><span class="variable-mark">A₀ <span>→</span> T</span></div>
-          <p class="fixed-values">Tabela 3 — Etapa 3: Dependência com a Amplitude Inicial de Soltura (<i>A</i><sub>0</sub>)<br>Parâmetros Fixos: <i>m</i> = 0,0414 kg | <i>k</i> = 2,25 N/m | <i>T</i><sub>0</sub> = 0,8128 s</p>
+          <p class="fixed-values">Tabela 3 — Etapa 3: Dependência com a Amplitude Inicial de Soltura (<i>A</i><sub>0</sub>)<br>Parâmetros Fixos: \(m = 0{,}0414\ \mathrm{kg}\) | \(k = 2{,}25\ \mathrm{N/m}\) | \(T_0 = 0{,}8128\ \mathrm{s}\)</p>
           <div class="table-scroll"><table><thead><tr><th>Ensaio</th><th>A0 (m)</th><th>t1 (s)</th><th>t2 (s)</th><th>t3 (s)</th><th>t4 (s)</th><th>t5 (s)</th><th>Dispersão (s)</th><th>Tempo Médio (10 osc.)</th><th>T (s)</th><th>TA0/T0</th></tr></thead><tbody>
             <tr><td>1</td><td>0,02</td><td>8,17</td><td>8,13</td><td>8,06</td><td>8,18</td><td>8,10</td><td>0,12</td><td>8,128</td><td>0,8128</td><td>1,0000</td></tr>
             <tr><td>2</td><td>0,04</td><td>8,03</td><td>8,12</td><td>8,10</td><td>8,14</td><td>8,12</td><td>0,11</td><td>8,102</td><td>0,8102</td><td>0,9968</td></tr>
@@ -239,37 +256,37 @@
           <h3>H. Análise Gráfica</h3>
           <p>A análise gráfica permite visualizar as relações funcionais entre as grandezas físicas do sistema massa-mola e testar a validade dos modelos teóricos do Movimento Harmônico Simples (MHS).</p>
           <div class="chart-placeholder-grid">
-            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 1A</span><strong><i>T</i> × <i>m</i></strong><span>Gráfico futuro — crescimento não linear do tipo raiz quadrada.</span><div class="chart-skeleton"></div></div>
-            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 1B</span><strong><i>T</i><sup>2</sup> × <i>m</i></strong><span><i>y</i> = 14,2753<i>x</i> + 0,0605; <i>R</i><sup>2</sup> = 0,9947</span><div class="chart-skeleton"></div></div>
-            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 2A</span><strong><i>T</i> × <i>k</i></strong><span>Gráfico futuro — decaimento não linear do período.</span><div class="chart-skeleton"></div></div>
-            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 2B</span><strong><i>T</i><sup>2</sup> × 1/<i>k</i></strong><span><i>y</i> = 1,9858<i>x</i> + 0,0057; <i>R</i><sup>2</sup> = 0,9986</span><div class="chart-skeleton"></div></div>
+            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 1A</span><strong>\(T \times m\)</strong><span>Gráfico futuro — crescimento não linear do tipo raiz quadrada.</span><div class="chart-skeleton"></div></div>
+            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 1B</span><strong>\(T^2 \times m\)</strong><span>\(y = 14{,}2753x + 0{,}0605;\ R^2 = 0{,}9947\)</span><div class="chart-skeleton"></div></div>
+            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 2A</span><strong>\(T \times k\)</strong><span>Gráfico futuro — decaimento não linear do período.</span><div class="chart-skeleton"></div></div>
+            <div class="chart-placeholder"><span class="micro-label">GRÁFICO 2B</span><strong>\(T^2 \times \frac{1}{k}\)</strong><span>\(y = 1{,}9858x + 0{,}0057;\ R^2 = 0{,}9986\)</span><div class="chart-skeleton"></div></div>
           </div>
-          <div class="chart-placeholder chart-placeholder-single" style="margin-top:14px"><span class="micro-label">GRÁFICO 3</span><strong><i>T</i><sub>A<sub>0</sub></sub>/<i>T</i><sub>0</sub> × <i>A</i><sub>0</sub></strong><span>Gráfico futuro — patamar horizontal próximo de 1,00.</span><div class="chart-skeleton"></div></div>
+          <div class="chart-placeholder chart-placeholder-single" style="margin-top:14px"><span class="micro-label">GRÁFICO 3</span><strong>\(\frac{T_{A_0}}{T_0} \times A_0\)</strong><span>Gráfico futuro — patamar horizontal próximo de 1,00.</span><div class="chart-skeleton"></div></div>
 
           <h3>I. Discussão dos Resultados</h3>
           <h4>1. Dependência com a Massa e Determinação Experimental de <i>k</i></h4>
-          <p>À medida que a massa suspensa aumenta de 0,0226 kg para 0,0602 kg, o período médio <i>T</i> cresce de 0,6304 s para 0,9672 s em formato curvilíneo, confirmando a proporcionalidade <i>T</i><sup>2</sup> ∝ <i>m</i>. Ao linearizar os dados no gráfico <i>T</i><sup>2</sup> × <i>m</i>, a regressão linear forneceu a equação <i>y</i> = 14,2753<i>x</i> + 0,0605 com coeficiente de determinação <i>R</i><sup>2</sup> = 0,9947, indicando excelente correlação linear.</p>
-          <p>Substituindo o coeficiente angular (gradiente<sub>1</sub> = 14,2753 s²/kg) na relação teórica <i>k</i><sub>exp</sub> = 4π²/14,2753 ≈ 2,77 N/m (2,7655 N/m). O valor experimental apresenta um desvio relativo de aproximadamente 22,9% em relação ao valor nominal da mola (2,25 N/m). Esse comportamento é explicado fisicamente pela massa própria da mola helicoidal, que participa da oscilação e soma uma fração de sua massa inercial ao sistema, deslocando o intercepto linear para 0,0605 s², e por eventuais tolerâncias de calibração da mola utilizada.</p>
+          <p>À medida que a massa suspensa aumenta de 0,0226 kg para 0,0602 kg, o período médio <i>T</i> cresce de 0,6304 s para 0,9672 s em formato curvilíneo, confirmando a proporcionalidade \(T^2 \propto m\). Ao linearizar os dados no gráfico \(T^2 \times m\), a regressão linear forneceu a equação \(y = 14{,}2753x + 0{,}0605\) com coeficiente de determinação \(R^2 = 0{,}9947\), indicando excelente correlação linear.</p>
+          <p>Substituindo o coeficiente angular (\(\text{gradiente}_1 = 14{,}2753\ \mathrm{s^2/kg}\)) na relação teórica \(k_{\text{exp}} = \frac{4\pi^2}{14{,}2753} \approx 2{,}77\ \mathrm{N/m}\) (2,7655 N/m). O valor experimental apresenta um desvio relativo de aproximadamente 22,9% em relação ao valor nominal da mola (2,25 N/m). Esse comportamento é explicado fisicamente pela massa própria da mola helicoidal, que participa da oscilação e soma uma fração de sua massa inercial ao sistema, deslocando o intercepto linear para 0,0605 s², e por eventuais tolerâncias de calibração da mola utilizada.</p>
           <h4>2. Dependência com a Constante Elástica e Determinação Experimental de <i>m</i></h4>
-          <p>Na Etapa 2, o aumento da rigidez da mola de <i>k</i> = 2,25 N/m para <i>k</i> = 15,00 N/m reduziu o período médio de 0,9446 s para 0,3932 s. Na linearização <i>T</i><sup>2</sup> × 1/<i>k</i>, obteve-se a reta <i>y</i> = 1,9858<i>x</i> + 0,0057 com <i>R</i><sup>2</sup> = 0,9986.</p>
-          <p>Extraindo a massa experimental a partir do gradiente (gradiente<sub>2</sub> = 1,9858 N·s²/m): <i>m</i><sub>exp</sub> = 1,9858/4π² ≈ 0,0503 kg (50,3 g). O resultado aproxima-se da massa real suspensa (0,0602 kg), com desvio de 16,4% atribuído às incertezas de cronometragem em molas de alta frequência (<i>k</i> = 15,00 N/m, período de apenas 0,3932 s) e à massa distribuída das diferentes molas.</p>
+          <p>Na Etapa 2, o aumento da rigidez da mola de \(k = 2{,}25\ \mathrm{N/m}\) para \(k = 15{,}00\ \mathrm{N/m}\) reduziu o período médio de 0,9446 s para 0,3932 s. Na linearização \(T^2 \times \frac{1}{k}\), obteve-se a reta \(y = 1{,}9858x + 0{,}0057\) com \(R^2 = 0{,}9986\).</p>
+          <p>Extraindo a massa experimental a partir do gradiente (\(\text{gradiente}_2 = 1{,}9858\ \mathrm{N\cdot s^2/m}\)): \(m_{\text{exp}} = \frac{1{,}9858}{4\pi^2} \approx 0{,}0503\ \mathrm{kg}\) (50,3 g). O resultado aproxima-se da massa real suspensa (0,0602 kg), com desvio de 16,4% atribuído às incertezas de cronometragem em molas de alta frequência (\(k = 15{,}00\ \mathrm{N/m}\), período de apenas 0,3932 s) e à massa distribuída das diferentes molas.</p>
           <h4>3. Verificação da Propriedade de Isocronismo</h4>
-          <p>Na Etapa 3, ao variar a amplitude inicial de 0,02 m até 0,10 m, o período médio manteve-se praticamente constante em torno de <i>T</i> ≈ 0,81 s. A razão <i>T</i><sub>A<sub>0</sub></sub>/<i>T</i><sub>0</sub> oscilou entre 0,9968 e 1,0340 (variação máxima de 3,4%), permanecendo alinhada ao patamar teórico de 1,00 e confirmando o isocronismo dentro do regime elástico linear.</p>
+          <p>Na Etapa 3, ao variar a amplitude inicial de 0,02 m até 0,10 m, o período médio manteve-se praticamente constante em torno de \(T \approx 0{,}81\ \mathrm{s}\). A razão \(\frac{T_{A_0}}{T_0}\) oscilou entre 0,9968 e 1,0340 (variação máxima de 3,4%), permanecendo alinhada ao patamar teórico de 1,00 e confirmando o isocronismo dentro do regime elástico linear.</p>
 
           <h3>J. Incertezas Consideradas</h3>
           <ul class="check-list report-list">
             <li><strong>Tempo de Reação Humano:</strong> O acionamento manual do cronômetro introduz um atraso fisiológico de ± 0,10 s a ± 0,20 s. A contagem de 10 oscilações reduziu a incerteza efetiva do período individual por um fator de 10.</li>
-            <li><strong>Massa Efetiva da Mola:</strong> O modelo teórico considera molas ideais sem massa, mas molas reais possuem massa distribuída que altera a inércia efetiva (<i>m</i><sub>efetiva</sub> = <i>m</i> + <i>m</i><sub>mola</sub>/3).</li>
+            <li><strong>Massa Efetiva da Mola:</strong> O modelo teórico considera molas ideais sem massa, mas molas reais possuem massa distribuída que altera a inércia efetiva (\(m_{\text{efetiva}} = m + \frac{m_{\text{mola}}}{3}\)).</li>
             <li><strong>Erro de Paralaxe e Amortecimento:</strong> Pequenos desvios de leitura na régua ao ajustar <i>A</i><sub>0</sub> e o atrito viscoso com o ar atenuam gradualmente a amplitude ao longo das 10 oscilações.</li>
           </ul>
-          <p>Utilizando a maior dispersão observada na Etapa 1 (<i>t</i><sub>máx</sub> = 7,98 s e <i>t</i><sub>mín</sub> = 7,84 s no Ensaio 3):</p>
-          <div class="equation-display">Δ<i>t</i><sub>10</sub> = (7,98 − 7,84)/2 = 0,070 s ⇒ Δ<i>T</i> = 0,070/10 = ±0,007 s</div>
-          <p>Na Etapa 3, a flutuação do período entre 0,02 m (0,8128 s) e 0,10 m (0,8134 s) foi de apenas 0,0006 s, mais de 10 vezes inferior à incerteza experimental (Δ<i>T</i> ≈ ±0,007 s a ±0,021 s), comprovando estatisticamente que o período não varia com a amplitude. Nas Etapas 1 e 2, as variações de período (0,3328 s e 0,5512 s) superam em dezenas de vezes a margem instrumental, validando a dependência funcional com <i>m</i> e <i>k</i>.</p>
-          <p>Em molas de baixa constante elástica (<i>k</i> = 2,25 N/m), cargas elevadas aumentam a deformação e podem gerar folgas ou trepidações no engate. A limitação da massa máxima em 0,0602 kg manteve o sistema dentro do regime elástico linear.</p>
+          <p>Utilizando a maior dispersão observada na Etapa 1 (\(t_{\text{máx}} = 7{,}98\ \mathrm{s}\) e \(t_{\text{mín}} = 7{,}84\ \mathrm{s}\) no Ensaio 3):</p>
+          <div class="equation-display">\[\Delta t_{10} = \frac{7{,}98 - 7{,}84}{2} = 0{,}070\ \mathrm{s} \Rightarrow \Delta T = \frac{0{,}070}{10} = \pm 0{,}007\ \mathrm{s}\]</div>
+          <p>Na Etapa 3, a flutuação do período entre 0,02 m (0,8128 s) e 0,10 m (0,8134 s) foi de apenas 0,0006 s, mais de 10 vezes inferior à incerteza experimental (\(\Delta T \approx \pm 0{,}007\ \mathrm{s}\) a \(\pm 0{,}021\ \mathrm{s}\)), comprovando estatisticamente que o período não varia com a amplitude. Nas Etapas 1 e 2, as variações de período (0,3328 s e 0,5512 s) superam em dezenas de vezes a margem instrumental, validando a dependência funcional com <i>m</i> e <i>k</i>.</p>
+          <p>Em molas de baixa constante elástica (\(k = 2{,}25\ \mathrm{N/m}\)), cargas elevadas aumentam a deformação e podem gerar folgas ou trepidações no engate. A limitação da massa máxima em 0,0602 kg manteve o sistema dentro do regime elástico linear.</p>
 
           <h3>K. Conclusão</h3>
-          <p>A investigação experimental validou o modelo teórico do Movimento Harmônico Simples (<i>T</i> = 2π√(<i>m</i>/<i>k</i>)). Confirmou-se que o período cresce proporcionalmente à raiz quadrada da massa suspensa (<i>T</i> ∝ √<i>m</i>) e decresce inversamente à raiz quadrada da constante elástica (<i>T</i> ∝ 1/√<i>k</i>). Por meio das linearizações, obtiveram-se <i>R</i><sup>2</sup> = 0,9947 e <i>R</i><sup>2</sup> = 0,9986, permitindo extrair <i>k</i><sub>exp</sub> ≈ 2,77 N/m e <i>m</i><sub>exp</sub> ≈ 0,0503 kg. A razão <i>T</i><sub>A<sub>0</sub></sub>/<i>T</i><sub>0</sub> ≈ 1,00 para amplitudes entre 0,02 m e 0,10 m comprovou o isocronismo dentro do regime elástico. A cronometragem agrupada de 10<i>T</i> e o marcador fiducial garantiram baixa dispersão e boa precisão estatística aos resultados.</p>
-          <div class="conclusion-values"><div><span class="micro-label">CONSTANTE ELÁSTICA</span><strong><i>k</i><sub>exp</sub> ≈ 2,77 N/m</strong></div><div><span class="micro-label">MASSA EXPERIMENTAL</span><strong><i>m</i><sub>exp</sub> ≈ 0,0503 kg</strong></div><div><span class="micro-label">ISOCRONISMO</span><strong><i>T</i><sub>A<sub>0</sub></sub>/<i>T</i><sub>0</sub> ≈ 1,00</strong></div></div>
+          <p>A investigação experimental validou o modelo teórico do Movimento Harmônico Simples (\(T = 2\pi\sqrt{\frac{m}{k}}\)). Confirmou-se que o período cresce proporcionalmente à raiz quadrada da massa suspensa (\(T \propto \sqrt{m}\)) e decresce inversamente à raiz quadrada da constante elástica (\(T \propto \frac{1}{\sqrt{k}}\)). Por meio das linearizações, obtiveram-se \(R^2 = 0{,}9947\) e \(R^2 = 0{,}9986\), permitindo extrair \(k_{\text{exp}} \approx 2{,}77\ \mathrm{N/m}\) e \(m_{\text{exp}} \approx 0{,}0503\ \mathrm{kg}\). A razão \(\frac{T_{A_0}}{T_0} \approx 1{,}00\) para amplitudes entre 0,02 m e 0,10 m comprovou o isocronismo dentro do regime elástico. A cronometragem agrupada de \(10T\) e o marcador fiducial garantiram baixa dispersão e boa precisão estatística aos resultados.</p>
+          <div class="conclusion-values"><div><span class="micro-label">CONSTANTE ELÁSTICA</span><strong>\(k_{\text{exp}} \approx 2{,}77\ \mathrm{N/m}\)</strong></div><div><span class="micro-label">MASSA EXPERIMENTAL</span><strong>\(m_{\text{exp}} \approx 0{,}0503\ \mathrm{kg}\)</strong></div><div><span class="micro-label">ISOCRONISMO</span><strong>\(\frac{T_{A_0}}{T_0} \approx 1{,}00\)</strong></div></div>
         </article>
       </section>
 
@@ -279,12 +296,12 @@
         <article class="prose-card reveal">
           <p>Durante a execução da prática experimental, o grupo enfrentou desafios práticos que exigiram calibrações e ajustes metodológicos no sistema massa-mola vertical:</p>
           <h3>A. Precisão e Alinhamento da Régua / Paralaxe</h3>
-          <p><strong>Problema:</strong> Houve dificuldade inicial em alinhar a régua milimetrada de forma estável para garantir que as largadas padronizadas ocorressem estritamente na deformação desejada (<i>A</i><sub>0</sub> = 3,0 cm nas Etapas 1 e 2, e de 2,0 cm a 10,0 cm na Etapa 3). Havia risco de erro de paralaxe na leitura do deslocamento ou de ultrapassar o regime elástico linear da mola, comprometendo a validade da Lei de Hooke.</p>
-          <p><strong>Ajuste Adotado:</strong> Fixou-se a régua diretamente na haste do suporte, perfeitamente paralela ao eixo de oscilação. Estabeleceu-se uma marcação fixa com fita adesiva na posição de equilíbrio estático (<i>x</i> = 0) para cada massa testada, garantindo largada até a marca exata e a partir do repouso, sem impulso inicial.</p>
-          <h3>B. Oscilação Lateral e Alta Frequência em <i>k</i> = 15,00 N/m</h3>
-          <p><strong>Problema:</strong> Nas molas menos rígidas (<i>k</i> = 2,25 N/m) e em amplitudes elevadas como 10,0 cm, o conjunto adquiria movimento pendular lateral ou trepidações na base. Na mola de maior rigidez (<i>k</i> = 15,00 N/m), a frequência era muito elevada (<i>T</i> ≈ 0,39 s), dificultando a contagem visual e o disparo sincronizado.</p>
+          <p><strong>Problema:</strong> Houve dificuldade inicial em alinhar a régua milimetrada de forma estável para garantir que as largadas padronizadas ocorressem estritamente na deformação desejada (\(A_0 = 3{,}0\ \mathrm{cm}\) nas Etapas 1 e 2, e de 2,0 cm a 10,0 cm na Etapa 3). Havia risco de erro de paralaxe na leitura do deslocamento ou de ultrapassar o regime elástico linear da mola, comprometendo a validade da Lei de Hooke.</p>
+          <p><strong>Ajuste Adotado:</strong> Fixou-se a régua diretamente na haste do suporte, perfeitamente paralela ao eixo de oscilação. Estabeleceu-se uma marcação fixa com fita adesiva na posição de equilíbrio estático (\(x = 0\)) para cada massa testada, garantindo largada até a marca exata e a partir do repouso, sem impulso inicial.</p>
+          <h3>B. Oscilação Lateral e Alta Frequência em \(k = 15{,}00\ \mathrm{N/m}\)</h3>
+          <p><strong>Problema:</strong> Nas molas menos rígidas (\(k = 2{,}25\ \mathrm{N/m}\)) e em amplitudes elevadas como 10,0 cm, o conjunto adquiria movimento pendular lateral ou trepidações na base. Na mola de maior rigidez (\(k = 15{,}00\ \mathrm{N/m}\)), a frequência era muito elevada (\(T \approx 0{,}39\ \mathrm{s}\)), dificultando a contagem visual e o disparo sincronizado.</p>
           <p><strong>Ajuste Adotado:</strong> Limitou-se a deformação máxima a 10,0 cm (0,10 m). O suporte foi fixado à bancada por ventosas, adotou-se a contagem agrupada de 10 oscilações com o marcador fiducial e toda medição lateral ou excessivamente dispersa foi descartada e repetida.</p>
-          <h3>C. Desprendimento do Gancho e Limite de Carga <i>m</i><sub>máx</sub> = 0,0602 kg em <i>k</i> = 2,25 N/m</h3>
+          <h3>C. Desprendimento do Gancho e Limite de Carga \(m_{\text{máx}} = 0{,}0602\ \mathrm{kg}\) em \(k = 2{,}25\ \mathrm{N/m}\)</h3>
           <p><strong>Problema:</strong> Na mola de menor rigidez, o acréscimo de massa provocou grande elongação estática e dinâmica. No ponto superior, o gancho perdeu tensão momentânea e o corpo se soltou da extremidade da mola.</p>
           <p><strong>Ajuste Adotado:</strong> Estabeleceu-se o teto experimental de carga de 0,0602 kg para manter a mola tracionada durante todo o ciclo e dentro da região linear da Lei de Hooke. Verificou-se o encaixe antes de cada soltura e descartou-se qualquer série com folga ou impacto no engate.</p>
         </article>
@@ -306,7 +323,7 @@
             <div class="live-values"><div><span class="micro-label">PERÍODO T</span><strong id="period-value">— s</strong></div><div><span class="micro-label">FREQUÊNCIA f</span><strong id="frequency-value">— Hz</strong></div><div><span class="micro-label">TEMPO 10T</span><strong id="ten-period-value">— s</strong></div></div>
             <button class="button button-light record-button" id="record-trial" type="button">Registrar ensaio <span aria-hidden="true">↗</span></button>
           </div>
-          <div class="sim-visual-column"><div class="three-stage simulator-stage" data-three-scene="simulator" aria-label="Sistema massa-mola 3D controlado pelos parâmetros"><div class="stage-fallback">Carregando simulador 3D…</div></div><div class="sim-equation"><span>x(t) = A₀ cos(ωt)</span><span>ω = √(k/m)</span></div><div class="sim-chart-panel"><div class="chart-wrap"><canvas id="position-chart" role="img" aria-label="Posição em função do tempo"></canvas></div></div></div>
+          <div class="sim-visual-column"><div class="three-stage simulator-stage" data-three-scene="simulator" aria-label="Sistema massa-mola 3D controlado pelos parâmetros"><div class="stage-fallback">Carregando simulador 3D…</div></div><div class="sim-equation"><span>\(x(t) = A_0\cos(\omega t)\)</span><span>\(\omega = \sqrt{\frac{k}{m}}\)</span></div><div class="sim-chart-panel"><div class="chart-wrap"><canvas id="position-chart" role="img" aria-label="Posição em função do tempo"></canvas></div></div></div>
         </div>
         <div class="trials-panel reveal"><div class="panel-heading"><div><span class="micro-label">CADERNO VIRTUAL</span><h4>Ensaios registrados</h4></div><span class="mono" id="trial-count">0 ENSAIOS</span></div><div class="table-scroll"><table class="trials-table"><thead><tr><th>Ensaio</th><th>m (kg)</th><th>k (N/m)</th><th>A0 (cm)</th><th>T (s)</th><th>f (Hz)</th><th>10T (s)</th></tr></thead><tbody id="trials-body"><tr class="empty-row" id="trials-empty"><td colspan="7">Ajuste os parâmetros e registre seu primeiro ensaio.</td></tr></tbody></table></div></div>
       </section>
