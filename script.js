@@ -441,15 +441,59 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   const position = carousel.querySelector("[data-position]");
   let current = 0;
 
+  slides.forEach((slide) => {
+    const media = slide.querySelector(":scope > img, :scope > video");
+    if (!media) return;
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "carousel-backdrop";
+    backdrop.setAttribute("aria-hidden", "true");
+
+    const backdropMedia = media.cloneNode(true);
+    backdropMedia.removeAttribute("id");
+    if (backdropMedia instanceof HTMLImageElement) {
+      backdropMedia.alt = "";
+    } else {
+      backdropMedia.muted = true;
+      backdropMedia.defaultMuted = true;
+      backdropMedia.loop = true;
+      backdropMedia.autoplay = false;
+      backdropMedia.playsInline = true;
+      backdropMedia.removeAttribute("controls");
+    }
+
+    backdrop.append(backdropMedia);
+    slide.insertBefore(backdrop, media);
+  });
+
+  const syncBackdropVideos = () => {
+    slides.forEach((slide, index) => {
+      const video = slide.querySelector(".carousel-backdrop video");
+      if (!video) return;
+      if (index === current) {
+        video.play().catch((error) => {
+          console.error("Não foi possível reproduzir o fundo desfocado do vídeo do carrossel.", error);
+        });
+      } else {
+        video.pause();
+      }
+    });
+  };
+
   const updatePosition = () => {
     if (!slides.length) return;
-    current = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
-    current = Math.max(0, Math.min(slides.length - 1, current));
+    const next = Math.round(track.scrollLeft / Math.max(track.clientWidth, 1));
+    const nextCurrent = Math.max(0, Math.min(slides.length - 1, next));
+    if (nextCurrent !== current) {
+      current = nextCurrent;
+      syncBackdropVideos();
+    }
     if (position) position.textContent = `${current + 1} / ${slides.length}`;
   };
 
   const goTo = (index) => {
     current = (index + slides.length) % slides.length;
+    syncBackdropVideos();
     slides[current].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
     if (position) position.textContent = `${current + 1} / ${slides.length}`;
   };
@@ -457,4 +501,5 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   carousel.querySelector("[data-prev]")?.addEventListener("click", () => goTo(current - 1));
   carousel.querySelector("[data-next]")?.addEventListener("click", () => goTo(current + 1));
   track.addEventListener("scroll", updatePosition, { passive: true });
+  syncBackdropVideos();
 });
