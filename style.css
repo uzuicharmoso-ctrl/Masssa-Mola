@@ -394,6 +394,10 @@ tbody tr:not(.empty-row):hover { background: rgba(139,92,246,.24); }
 .chart-placeholder-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin-top: 14px; }
 .chart-placeholder { position: relative; min-height: 280px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: rgba(20,16,38,.72); }
 .chart-placeholder strong { display: block; margin: 8px 0 4px; font: 600 1.15rem var(--display); }
+.chart-card { min-height: 0; aspect-ratio: auto; overflow: hidden; padding: 16px; }
+.chart-image-link { display: block; margin: 12px 0; overflow: hidden; border: 1px solid rgba(168,85,247,.35); border-radius: 10px; background: rgba(7,5,16,.72); }
+.chart-image { display: block; width: 100%; height: auto; border-radius: 10px; }
+.chart-card > span:not(.micro-label) { display: block; margin-top: 8px; color: var(--muted); font: .9rem/1.6 var(--mono); }
 .chart-placeholder-single { min-height: 320px; }
 .chart-skeleton { position: absolute; right: 18px; bottom: 18px; left: 18px; height: 52%; border-right: 1px solid var(--line-bright); border-bottom: 1px solid var(--line-bright); background: linear-gradient(150deg, transparent 47%, rgba(192,132,252,.18) 48%, rgba(192,132,252,.18) 49%, transparent 50%), linear-gradient(to top, rgba(139,92,246,.12), transparent); }
 .conclusion-card { border-color: rgba(192,132,252,.35); }
