@@ -149,6 +149,7 @@ function addRig(scene, oscillator, width = 1) {
 
 // Inicializa iluminação, câmera, canvas e osciladores de cada painel 3D.
 function makeScene(element, type) {
+  const springLabels = type === "comparison" ? [...element.querySelectorAll(".spring-label")] : [];
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
   camera.position.set(0, 0.15, type === "comparison" ? 7.9 : 5.3);
@@ -161,7 +162,7 @@ function makeScene(element, type) {
   renderer.toneMappingExposure = 1.22;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  element.replaceChildren(renderer.domElement);
+  element.replaceChildren(renderer.domElement, ...springLabels);
   const environmentGenerator = new THREE.PMREMGenerator(renderer);
   const studioEnvironment = new RoomEnvironment();
   scene.environment = environmentGenerator.fromScene(studioEnvironment, 0.04).texture;
@@ -215,7 +216,7 @@ function makeScene(element, type) {
   });
   resizeObserver.observe(element);
 
-  return { renderer, scene, camera, instances };
+  return { renderer, scene, camera, instances, element, springLabels };
 }
 
 const heroElement = document.querySelector('[data-three-scene="hero"]');
@@ -391,10 +392,20 @@ updateSimulator();
 // Atualiza as posições das molas e renderiza cada canvas em cada quadro da animação.
 function animate(time) {
   const seconds = time / 1000;
-  sceneInstances.forEach(({ renderer, scene, camera, instances }) => {
+  sceneInstances.forEach(({ renderer, scene, camera, instances, element, springLabels }) => {
     instances.forEach((instance) => {
       instance.oscillator.bob(seconds);
     });
+    if (springLabels.length) {
+      camera.updateMatrixWorld();
+      const width = element.clientWidth;
+      const height = element.clientHeight;
+      instances.forEach(({ oscillator }, index) => {
+        const projected = new THREE.Vector3(oscillator.x, -1.42, 0).project(camera);
+        springLabels[index].style.left = `${(projected.x + 1) * width / 2}px`;
+        springLabels[index].style.top = `${(1 - projected.y) * height / 2}px`;
+      });
+    }
     renderer.render(scene, camera);
   });
   requestAnimationFrame(animate);

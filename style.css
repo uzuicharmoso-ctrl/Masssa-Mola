@@ -210,7 +210,23 @@ tbody tr:not(.empty-row):hover { background: rgba(139,92,246,.24); }
 .comparison-heading { display: flex; justify-content: space-between; gap: 15px; margin-top: 26px; }
 .comparison-heading .micro-label { color: var(--muted); }
 .comparison-stage { height: auto; aspect-ratio: 16 / 8; min-height: 250px; margin-top: 9px; border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(ellipse at 50% 48%, rgba(91,33,182,.22), transparent 62%), rgba(13,10,24,.55); }
-.spring-labels { display: flex; justify-content: space-around; padding-top: 9px; color: var(--muted); font: 9px var(--mono); }
+.spring-label {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  padding: 6px 9px;
+  border: 1px solid rgba(192, 132, 252, .82);
+  border-radius: 999px;
+  background: rgba(25, 13, 48, .68);
+  box-shadow: 0 0 14px rgba(139, 92, 246, .28), inset 0 0 10px rgba(192, 132, 252, .08);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font: 9px/1.2 var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
 
 /* Resultados e problemas experimentais */
 .analysis-section { border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(46,16,101,.13), transparent 24%); }
@@ -309,7 +325,7 @@ tbody tr:not(.empty-row):hover { background: rgba(139,92,246,.24); }
   .step-strip span::after { display: none; }
   .comparison-heading { align-items: flex-start; flex-direction: column; }
   .comparison-stage { min-height: 0; aspect-ratio: 16 / 9; }
-  .spring-labels { font-size: 7px; }
+  .spring-label { padding: 5px 6px; font-size: 7px; }
   .chart-placeholder-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .chart-placeholder { aspect-ratio: 16 / 9; padding: 11px; }
   .chart-placeholder strong { font-size: .95rem; }
