@@ -46,6 +46,7 @@
       </a>
       <nav class="main-nav" aria-label="Navegação principal">
         <a href="#inicio">Capa</a>
+        <a href="#equipe">Equipe</a>
         <a href="#introducao">Introdução</a>
         <a href="#metodo">Metodologia</a>
         <a href="#dados">Dados</a>
@@ -78,15 +79,37 @@
           <div class="cover-footer"><span>TRABALHO EXPERIMENTAL — MHS</span><span>IFMS</span></div>
         </aside>
       </section>
-      <section class="institution-strip section-shell" aria-label="Identificação institucional e integrantes">
-        <div class="institution-detail"><span class="micro-label">INSTITUIÇÃO</span><strong>IFMS — Campus Três Lagoas</strong></div>
-        <div class="institution-detail"><span class="micro-label">CURSO</span><strong>1º Ano Técnico Integrado em Informática</strong></div>
-        <ol class="student-list">
-          <li><strong>INTEGRANTE 1:</strong> GUILHERME GENEROSO DE CAMARGO</li>
-          <li><strong>INTEGRANTE 2:</strong> ARTHUR GIUZEPPE DIAS</li>
-          <li><strong>INTEGRANTE 3:</strong> MATHEUS PEREIRA SILVA</li>
-          <li><strong>INTEGRANTE 4:</strong> CARLOS EDUARDO PENHALVER RODRIGUES</li>
-        </ol>
+      <section class="team-section section-shell" id="equipe" aria-labelledby="team-heading">
+        <div class="section-heading reveal">
+          <div><div class="eyebrow"><span class="section-number">EQUIPE</span> QUEM SOMOS</div><h2 id="team-heading">Ciência feita <em>em conjunto.</em></h2></div>
+          <p class="section-intro">Um projeto que conecta investigação experimental e tecnologia para tornar o conhecimento mais acessível.</p>
+        </div>
+        <div class="equipe-bento-grid">
+          <figure class="equipe-hero-card reveal">
+            <img src="img/dados/IMG-20261007-WA0008.jpg" alt="Os quatro integrantes do projeto reunidos durante a Fecitel.">
+            <figcaption>Integrantes do quarteto do 1º Ano A Técnico Integrado em Informática — IFMS Campus Três Lagoas.</figcaption>
+          </figure>
+          <article class="equipe-bio-card reveal">
+            <span class="card-index">NOSSA EQUIPE</span>
+            <h3>Da Física Experimental ao Desenvolvimento Web</h3>
+            <p>Guilherme Generoso de Camargo, Arthur Giuzeppe Dias, Matheus Pereira Silva e Carlos Eduardo  Penhalver Rodrigues unem Física Experimental (MHS) e Desenvolvimento Web (Informática) para transformar o relatório acadêmico em uma plataforma interativa.</p>
+          </article>
+          <figure class="equipe-lab-card reveal">
+            <div class="equipe-lab-backdrop" aria-hidden="true"><img src="img/dados/WhatsApp%20Image%202026-12-08%20at%2011.46.05.jpeg" alt=""></div>
+            <img class="equipe-lab-photo" src="img/dados/WhatsApp%20Image%202026-12-08%20at%2011.46.05.jpeg" alt="Três integrantes trabalhando na montagem do aparato sobre a bancada do laboratório.">
+            <figcaption>Execução prática e aferição das medições no laboratório de Física.</figcaption>
+          </figure>
+          <div class="institution-strip equipe-institucional-card" aria-label="Identificação institucional e integrantes">
+            <div class="institution-detail"><span class="micro-label">INSTITUIÇÃO</span><strong>IFMS — Campus Três Lagoas</strong></div>
+            <div class="institution-detail"><span class="micro-label">CURSO</span><strong>1º Ano Técnico Integrado em Informática</strong></div>
+            <ol class="student-list">
+              <li><strong>INTEGRANTE 1:</strong> GUILHERME GENEROSO DE CAMARGO</li>
+              <li><strong>INTEGRANTE 2:</strong> ARTHUR GIUZEPPE DIAS</li>
+              <li><strong>INTEGRANTE 3:</strong> MATHEUS PEREIRA SILVA</li>
+              <li><strong>INTEGRANTE 4:</strong> CARLOS EDUARDO PENHALVER RODRIGUES</li>
+            </ol>
+          </div>
+        </div>
       </section>
 
       <!-- SEÇÃO 2 — INTRODUÇÃO E FUNDAMENTAÇÃO TEÓRICA -->
@@ -145,9 +168,9 @@
 
         <div class="carousel" data-carousel aria-label="Fotos e vídeos da bancada experimental">
           <div class="carousel-track">
-            <figure class="carousel-slide"><img src="img/dados/WhatsApp%20Image%202026-12-08%20at%2011.46.05.jpeg" alt="Integrantes observam a montagem do experimento massa-mola no laboratório."><figcaption>Preparação da montagem experimental no laboratório.</figcaption></figure>
-            <figure class="carousel-slide"><img src="img/dados/metodologia-montagem.png" alt="Integrantes realizando uma medição no sistema massa-mola montado no laboratório."><figcaption>Montagem experimental do sistema massa-mola no laboratório.</figcaption></figure>
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon" aria-hidden="true">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 03 — Metodologia ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
+            <figure class="carousel-slide"><img src="img/dados/IMG-20261209-WA0103.jpg" alt="Visão geral do arranjo experimental com suporte metálico e régua milimetrada."><figcaption>Visão geral do arranjo experimental: suporte metálico rígido, haste horizontal e suporte auxiliar com régua milimetrada.</figcaption></figure>
+            <figure class="carousel-slide"><img src="img/dados/img-suporte-regua.jpg" alt="Régua milimetrada alinhada paralelamente ao eixo de oscilação."><figcaption>Alinhamento vertical da régua milimetrada paralelamente ao eixo de oscilação para evitar erro de paralaxe.</figcaption></figure>
+            <figure class="carousel-slide"><img src="img/dados/img-massas-gancho.jpg" alt="Massas aferidas acopladas a um suporte de gancho metálico junto à régua."><figcaption>Conjunto de massas aferidas acopladas ao suporte de gancho metálico ao lado da escala milimetrada.</figcaption></figure>
           </div>
           <div class="carousel-controls"><button type="button" data-prev aria-label="Slide anterior">‹</button><span class="carousel-position" data-position>1 / 3</span><button type="button" data-next aria-label="Próximo slide">›</button></div>
         </div>
@@ -204,11 +227,6 @@
             <tr><td>4</td><td>0,0508</td><td>8,88</td><td>8,81</td><td>8,84</td><td>8,82</td><td>8,82</td><td>0,07</td><td>8,834</td><td>0,8834</td><td>0,7804</td></tr>
             <tr><td>5</td><td>0,0602</td><td>9,65</td><td>9,67</td><td>9,68</td><td>9,69</td><td>9,67</td><td>0,04</td><td>9,672</td><td>0,9672</td><td>0,9355</td></tr>
           </tbody></table></div>
-          <div class="carousel" data-carousel aria-label="Fotos e vídeos da Etapa 1"><div class="carousel-track">
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 01 — Etapa 1, Massa ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 02 — Etapa 1, Massa ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 03 — Etapa 1, Massa ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-          </div><div class="carousel-controls"><button type="button" data-prev>‹</button><span class="carousel-position" data-position>1 / 3</span><button type="button" data-next>›</button></div></div>
         </section>
 
         <section class="experiment-block reveal" id="constante">
@@ -231,9 +249,9 @@
             <tr><td>5</td><td>3,00</td><td>8,15</td><td>8,16</td><td>8,22</td><td>8,15</td><td>8,22</td><td>0,07</td><td>8,180</td><td>0,8180</td><td>0,6691</td><td>0,3333</td></tr>
           </tbody></table></div>
           <div class="carousel" data-carousel aria-label="Fotos e vídeos da Etapa 2"><div class="carousel-track">
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 01 — Etapa 2, Constante Elástica ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 02 — Etapa 2, Constante Elástica ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 03 — Etapa 2, Constante Elástica ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
+            <figure class="carousel-slide"><img src="img/dados/img-mola-rigida.jpg" alt="Exemplo de mola helicoidal usada nos ensaios de variação da constante elástica, com marcador fiducial."><figcaption>Exemplo de mola helicoidal utilizada nos ensaios de variação da constante elástica (<i>k</i>), equipada com marcador fiducial.</figcaption></figure>
+            <figure class="carousel-slide"><img src="img/dados/img-mola-rigida-etapa2.jpg" alt="Mola rígida com gancho usada no ensaio da constante elástica."><figcaption>Mola de maior constante elástica utilizada nos ensaios da Etapa 2.</figcaption></figure>
+            <figure class="carousel-slide"><video src="img/dados/vid-alta-frequencia.mp4" autoplay loop muted playsinline></video><figcaption>Registro experimental da oscilação durante a variação da constante elástica, demonstrando a necessidade da contagem agrupada de 10 ciclos (10T).</figcaption></figure>
           </div><div class="carousel-controls"><button type="button" data-prev>‹</button><span class="carousel-position" data-position>1 / 3</span><button type="button" data-next>›</button></div></div>
         </section>
 
@@ -248,10 +266,8 @@
             <tr><td>5</td><td>0,10</td><td>8,24</td><td>8,11</td><td>8,07</td><td>8,03</td><td>8,22</td><td>0,21</td><td>8,134</td><td>0,8134</td><td>1,0007</td></tr>
           </tbody></table></div>
           <div class="carousel" data-carousel aria-label="Fotos e vídeos da Etapa 3"><div class="carousel-track">
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 01 — Etapa 3, Amplitude ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 02 — Etapa 3, Amplitude ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-            <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 03 — Etapa 3, Amplitude ]</strong><!-- Inserir aqui: <img src="caminho/foto.jpg" alt="Descrição"> ou <video src="caminho/video.mp4" controls></video> --></div></figure>
-          </div><div class="carousel-controls"><button type="button" data-prev>‹</button><span class="carousel-position" data-position>1 / 3</span><button type="button" data-next>›</button></div></div>
+            <figure class="carousel-slide"><video src="img/dados/vid-oscilacao-vertical.mp4" autoplay loop muted playsinline></video><figcaption>Oscilação harmônica estritamente vertical controlada junto às marcações de amplitude na régua.</figcaption></figure>
+          </div></div>
         </section>
       </section>
 
@@ -262,12 +278,12 @@
           <h3>H. Análise Gráfica</h3>
           <p>A análise gráfica permite visualizar as relações funcionais entre as grandezas físicas do sistema massa-mola e testar a validade dos modelos teóricos do Movimento Harmônico Simples (MHS).</p>
           <div class="chart-placeholder-grid">
-            <div class="chart-placeholder chart-card"><span class="micro-label">GRÁFICO 1A</span><strong>\(\overline{T} \times m\)</strong><a class="chart-image-link" href="img/dados/grafico1a.jpg" target="_blank" rel="noopener" aria-label="Ampliar Gráfico 1A — período médio em função da massa"><img class="chart-image" src="img/dados/grafico1a.jpg" alt="Gráfico do Período T em função da massa m"></a></div>
+            <div class="chart-placeholder chart-card"><span class="micro-label">GRÁFICO 1A</span><strong>\(\overline{T} \times m\)</strong><a class="chart-image-link" href="img/dados/grafico1a.jpg" target="_blank" rel="noopener" aria-label="Ampliar Gráfico 1A — período médio em função da massa"><img class="chart-image" src="img/dados/grafico1a.jpg" alt="Gráfico do período médio em função da massa, com cinco pontos experimentais e barras de erro"></a><span>Como \(T \propto \sqrt{m}\), os pontos experimentais seguem uma tendência suavemente curvilínea, côncava para baixo. Por isso, os dados são linearizados no Gráfico 1B (\(\overline{T}^{\,2} \times m\)).</span></div>
             <div class="chart-placeholder chart-card"><span class="micro-label">GRÁFICO 1B</span><strong>\(\overline{T}^{\,2} \times m\)</strong><a class="chart-image-link" href="img/dados/grafico1b.jpg" target="_blank" rel="noopener" aria-label="Ampliar Gráfico 1B — quadrado do período em função da massa"><img class="chart-image" src="img/dados/grafico1b.jpg" alt="Gráfico de T ao quadrado em função da massa m"></a><span>\(y = 15{,}178x + 0{,}0193;\ R^2 = 0{,}996\)</span></div>
             <div class="chart-placeholder chart-card"><span class="micro-label">GRÁFICO 2A</span><strong>\(\overline{T} \times k\)</strong><a class="chart-image-link" href="img/dados/grafico2a.jpg" target="_blank" rel="noopener" aria-label="Ampliar Gráfico 2A — período médio em função da constante elástica"><img class="chart-image" src="img/dados/grafico2a.jpg" alt="Gráfico do Período T em função da constante elástica k"></a><span>\(y = 0{,}005x^2 - 0{,}1259x + 1{,}1698;\ R^2 = 0{,}9826\)</span></div>
             <div class="chart-placeholder chart-card"><span class="micro-label">GRÁFICO 2B</span><strong>\(\overline{T}^{\,2} \times \frac{1}{k}\)</strong><a class="chart-image-link" href="img/dados/grafico2b.jpg" target="_blank" rel="noopener" aria-label="Ampliar Gráfico 2B — quadrado do período em função do inverso da constante elástica"><img class="chart-image" src="img/dados/grafico2b.jpg" alt="Gráfico de T ao quadrado em função de 1/k"></a><span>\(y = 1{,}9935x + 0{,}0033;\ R^2 = 0{,}999\)</span></div>
           </div>
-          <div class="chart-placeholder chart-placeholder-single" style="margin-top:14px"><span class="micro-label">GRÁFICO 3</span><strong>\(\frac{T_{A_0}}{T_0} \times A_0\)</strong><span>Gráfico futuro — patamar horizontal próximo de 1,00.</span><div class="chart-skeleton"></div></div>
+          <div class="chart-placeholder chart-card chart-placeholder-single" style="margin-top:14px"><span class="micro-label">GRÁFICO 3</span><strong>\(\frac{T_{A_0}}{T_0} \times A_0\)</strong><a class="chart-image-link" href="img/dados/grafico3.jpg" target="_blank" rel="noopener" aria-label="Ampliar Gráfico 3 — razão entre os períodos em função da amplitude inicial"><img class="chart-image" src="img/dados/grafico3.jpg" alt="Gráfico de isocronismo: razão entre os períodos em função da amplitude inicial"></a><span>A razão \(\overline{T}_{A_0}/T_0\) permanece praticamente constante e igual a \(1{,}00\) em toda a faixa de amplitudes testadas (\(0{,}02\text{ m}\) a \(0{,}10\text{ m}\)), comprovando experimentalmente o princípio do isocronismo para pequenas oscilações.</span></div>
 
           <h3>I. Discussão dos Resultados</h3>
           <h4>1. Dependência com a Massa e Determinação Experimental de <i>k</i></h4>
@@ -312,10 +328,9 @@
           <p><strong>Ajuste Adotado:</strong> Estabeleceu-se o teto experimental de carga de 0,0602 kg para manter a mola tracionada durante todo o ciclo e dentro da região linear da Lei de Hooke. Verificou-se o encaixe antes de cada soltura e descartou-se qualquer série com folga ou impacto no engate.</p>
         </article>
         <div class="carousel" data-carousel aria-label="Vídeos dos problemas enfrentados na bancada"><div class="carousel-track">
-          <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 01 — Desafio A ]</strong><!-- Inserir aqui: <video src="caminho/video.mp4" controls></video> ou <img src="caminho/foto.jpg" alt="Descrição"> --></div></figure>
-          <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 02 — Desafio B ]</strong><!-- Inserir aqui: <video src="caminho/video.mp4" controls></video> ou <img src="caminho/foto.jpg" alt="Descrição"> --></div></figure>
-          <figure class="carousel-slide"><div class="media-placeholder"><span class="media-icon">◫</span><span class="micro-label">MÍDIA TÉCNICA</span><strong>[ Espaço reservado para Foto/Vídeo 03 — Desafio C ]</strong><!-- Inserir aqui: <video src="caminho/video.mp4" controls></video> ou <img src="caminho/foto.jpg" alt="Descrição"> --></div></figure>
-        </div><div class="carousel-controls"><button type="button" data-prev>‹</button><span class="carousel-position" data-position>1 / 3</span><button type="button" data-next>›</button></div></div>
+          <figure class="carousel-slide"><video src="img/dados/vid-desprendimento.mp4" autoplay loop muted playsinline></video><figcaption>Desafio C: Perda momentânea de tensão no retorno superior e desprendimento do suporte de massas.</figcaption></figure>
+          <figure class="carousel-slide"><video src="img/dados/vid-oscilacao-lateral.mp4" autoplay loop muted playsinline></video><figcaption>Desafio B: Acoplamento de oscilação lateral/pendular fora do eixo vertical durante amplitudes elevadas.</figcaption></figure>
+        </div><div class="carousel-controls"><button type="button" data-prev>‹</button><span class="carousel-position" data-position>1 / 2</span><button type="button" data-next>›</button></div></div>
       </section>
 
       <!-- SEÇÃO 7 — SIMULADOR -->

@@ -149,6 +149,66 @@ h1, h2, h3, h4 { font-family: var(--display); }
 .section-heading h2 { margin: 15px 0 0; font: 700 clamp(1.6rem, 2.5vw, 2.1rem)/1.14 var(--display); letter-spacing: -.035em; }
 .section-heading h2 em, .limitations-heading h3 em { color: var(--accent-light); font-family: var(--display); font-style: normal; }
 .section-intro { max-width: 350px; margin: 0 0 4px; color: var(--muted); font-size: .98rem; line-height: 1.75; }
+.team-section { padding-top: clamp(56px, 7vw, 88px); padding-bottom: 0; }
+.equipe-bento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  width: 100%;
+  align-items: stretch;
+}
+.equipe-hero-card {
+  grid-column: 1 / -1;
+  position: relative;
+  width: 100%;
+  height: 460px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.equipe-hero-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scaleX(-1);
+}
+.equipe-bio-card, .equipe-lab-card {
+  margin: 0;
+  min-width: 0;
+  min-height: 320px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+.equipe-bio-card {
+  padding: clamp(22px, 3vw, 34px);
+  background: radial-gradient(ellipse at 100% 0, rgba(91,33,182,.2), transparent 56%), linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.008)), var(--panel);
+}
+.equipe-bio-card h3 { margin: 17px 0 12px; font: 600 clamp(1.25rem, 2vw, 1.65rem)/1.2 var(--display); letter-spacing: -.035em; }
+.equipe-bio-card p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.75; }
+.equipe-lab-backdrop { position: absolute; inset: 0; overflow: hidden; }
+.equipe-lab-backdrop img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); filter: blur(18px) brightness(.45); }
+.equipe-lab-photo { position: absolute; z-index: 1; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.equipe-lab-card figcaption, .equipe-hero-card figcaption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 20px;
+  background: linear-gradient(to top, rgba(10, 10, 18, 0.92), transparent);
+  box-sizing: border-box;
+  z-index: 3;
+  color: #fff;
+  font: 500 10px/1.6 var(--mono);
+}
+.equipe-lab-card figcaption { width: 100%; padding: 12px 16px; }
+.equipe-institucional-card { grid-column: 1 / -1; margin-top: 4px; }
 .method-grid { display: grid; grid-template-columns: 1.12fr .88fr; gap: 14px; }
 .info-card { position: relative; min-height: 270px; overflow: hidden; padding: clamp(22px, 3vw, 34px); border: 1px solid var(--line); border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.008)), var(--panel); box-shadow: inset 0 1px rgba(255,255,255,.035); backdrop-filter: blur(12px); }
 .info-card::after { position: absolute; right: -52px; bottom: -96px; width: 220px; height: 220px; border: 1px solid rgba(168,85,247,.16); border-radius: 50%; box-shadow: 0 0 0 18px rgba(168,85,247,.025), 0 0 0 38px rgba(168,85,247,.018); content: ""; pointer-events: none; }
@@ -298,6 +358,11 @@ tbody tr:not(.empty-row):hover { background: rgba(139,92,246,.24); }
   .limitation-card:first-child { grid-column: 1 / -1; }
 }
 
+@media (max-width: 768px) {
+  .equipe-bento-grid { grid-template-columns: 1fr; }
+  .equipe-hero-card { height: 280px; }
+}
+
 @media (max-width: 680px) {
   :root { --page-gutter: 19px; }
   html { scroll-padding-top: 68px; }
@@ -305,7 +370,7 @@ tbody tr:not(.empty-row):hover { background: rgba(139,92,246,.24); }
   .brand { gap: 7px; font-size: 8px; }
   .brand-mark { width: 31px; height: 31px; }
   .main-nav { gap: 13px; overflow-x: auto; font-size: 10px; }
-  .main-nav a:nth-child(2), .main-nav a:nth-child(3) { display: none; }
+  .main-nav a[href="#introducao"], .main-nav a[href="#metodo"] { display: none; }
   .header-cta { padding: 8px 10px; font-size: 9px; white-space: nowrap; }
   .hero { min-height: unset; grid-template-columns: 1fr; gap: 34px; padding-top: 56px; padding-bottom: 58px; }
   .hero h1 { font-size: clamp(2.2rem, 8vw, 3.2rem); }
@@ -360,6 +425,7 @@ tbody tr:not(.empty-row):hover { background: rgba(139,92,246,.24); }
   box-shadow: 0 28px 90px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.06);
 }
 .institution-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: -28px; padding-bottom: 24px; }
+.institution-strip.equipe-institucional-card { grid-column: 1 / -1; margin-top: 4px; padding-bottom: 0; }
 .institution-detail, .student-list { padding: 16px 18px; border: 1px solid var(--line); border-radius: 10px; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.008)), rgba(20,16,38,.68); }
 .institution-detail { display: grid; gap: 7px; }
 .institution-detail strong { color: #eee8ff; font-size: .9rem; }

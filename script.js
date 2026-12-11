@@ -477,16 +477,29 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     slide.insertBefore(backdrop, media);
   });
 
-  const syncBackdropVideos = () => {
+  const syncVideos = () => {
     slides.forEach((slide, index) => {
-      const video = slide.querySelector(".carousel-backdrop video");
-      if (!video) return;
-      if (index === current) {
-        video.play().catch((error) => {
-          console.error("Não foi possível reproduzir o fundo desfocado do vídeo do carrossel.", error);
-        });
-      } else {
-        video.pause();
+      const isCurrent = index === current;
+      const slideVideo = slide.querySelector(":scope > video");
+      if (slideVideo) {
+        if (isCurrent) {
+          slideVideo.play().catch((error) => {
+            console.error("Não foi possível reproduzir o vídeo do carrossel.", error);
+          });
+        } else {
+          slideVideo.pause();
+        }
+      }
+
+      const backdropVideo = slide.querySelector(".carousel-backdrop video");
+      if (backdropVideo) {
+        if (isCurrent) {
+          backdropVideo.play().catch((error) => {
+            console.error("Não foi possível reproduzir o fundo desfocado do vídeo do carrossel.", error);
+          });
+        } else {
+          backdropVideo.pause();
+        }
       }
     });
   };
@@ -497,14 +510,14 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
     const nextCurrent = Math.max(0, Math.min(slides.length - 1, next));
     if (nextCurrent !== current) {
       current = nextCurrent;
-      syncBackdropVideos();
+      syncVideos();
     }
     if (position) position.textContent = `${current + 1} / ${slides.length}`;
   };
 
   const goTo = (index) => {
     current = (index + slides.length) % slides.length;
-    syncBackdropVideos();
+    syncVideos();
     slides[current].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
     if (position) position.textContent = `${current + 1} / ${slides.length}`;
   };
@@ -512,5 +525,5 @@ document.querySelectorAll("[data-carousel]").forEach((carousel) => {
   carousel.querySelector("[data-prev]")?.addEventListener("click", () => goTo(current - 1));
   carousel.querySelector("[data-next]")?.addEventListener("click", () => goTo(current + 1));
   track.addEventListener("scroll", updatePosition, { passive: true });
-  syncBackdropVideos();
+  syncVideos();
 });
