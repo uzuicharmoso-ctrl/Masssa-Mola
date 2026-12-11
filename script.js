@@ -6,6 +6,55 @@ const warmWhite = 0xe9e5ff;
 const sceneInstances = [];
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
+// Adiciona controles independentes de zoom às tabelas responsivas do relatório.
+function initializeTableZoom() {
+  const template = document.querySelector("#table-zoom-controls");
+  if (!(template instanceof HTMLTemplateElement)) {
+    throw new Error("O template de controles de zoom das tabelas não foi encontrado.");
+  }
+
+  document.querySelectorAll(".table-scroll table").forEach((table, index) => {
+    const toolbar = template.content.firstElementChild.cloneNode(true);
+    const tableId = table.id || `data-table-${index + 1}`;
+    table.id = tableId;
+    toolbar.setAttribute("aria-label", `Controles de zoom da tabela ${index + 1}`);
+
+    const decreaseButton = toolbar.querySelector('[data-zoom-step="-1"]');
+    const resetButton = toolbar.querySelector("[data-zoom-reset]");
+    const increaseButton = toolbar.querySelector('[data-zoom-step="1"]');
+    [decreaseButton, resetButton, increaseButton].forEach((button) => {
+      button.setAttribute("aria-controls", tableId);
+    });
+
+    let zoom = 100;
+    const updateZoom = () => {
+      table.style.setProperty("--table-font-size", `${0.95 * zoom / 100}rem`);
+      table.style.setProperty("--table-cell-padding", `${12 * zoom / 100}px ${14 * zoom / 100}px`);
+      resetButton.textContent = `${zoom}%`;
+      resetButton.setAttribute("aria-label", `Restaurar zoom da tabela; nível atual ${zoom}%`);
+      decreaseButton.disabled = zoom <= 70;
+      increaseButton.disabled = zoom >= 130;
+    };
+
+    decreaseButton.addEventListener("click", () => {
+      zoom = Math.max(70, zoom - 10);
+      updateZoom();
+    });
+    resetButton.addEventListener("click", () => {
+      zoom = 100;
+      updateZoom();
+    });
+    increaseButton.addEventListener("click", () => {
+      zoom = Math.min(130, zoom + 10);
+      updateZoom();
+    });
+    updateZoom();
+    table.closest(".table-scroll").before(toolbar);
+  });
+}
+
+initializeTableZoom();
+
 // Constrói a mola helicoidal e a massa, e permite alterar os parâmetros do modelo sem recriar a cena.
 function createOscillator(scene, x, massKg, springConstant, amplitudeMeters, color = copper, radius = 0.14) {
   const topY = 1.72;
