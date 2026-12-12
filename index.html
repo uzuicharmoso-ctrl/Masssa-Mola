@@ -53,6 +53,7 @@
         <a href="#analise">Análise</a>
         <a href="#problemas">Desafios</a>
         <a href="#simulador">Simulador</a>
+        <a href="relatorio-massa-mola.pdf" target="_blank" rel="noopener noreferrer">PDF Oficial</a>
       </nav>
       <a class="header-cta" href="#simulador">Laboratório <span aria-hidden="true">↗</span></a>
     </header>
@@ -265,8 +266,8 @@
             <tr><td>4</td><td>0,08</td><td>8,42</td><td>8,36</td><td>8,54</td><td>8,36</td><td>8,34</td><td>0,20</td><td>8,404</td><td>0,8404</td><td>1,0340</td></tr>
             <tr><td>5</td><td>0,10</td><td>8,24</td><td>8,11</td><td>8,07</td><td>8,03</td><td>8,22</td><td>0,21</td><td>8,134</td><td>0,8134</td><td>1,0007</td></tr>
           </tbody></table></div>
-          <div class="carousel" data-carousel aria-label="Fotos e vídeos da Etapa 3"><div class="carousel-track">
-            <figure class="carousel-slide"><video src="img/dados/vid-oscilacao-vertical.mp4" autoplay loop muted playsinline></video><figcaption>Oscilação harmônica estritamente vertical controlada junto às marcações de amplitude na régua.</figcaption></figure>
+          <div class="carousel" data-carousel aria-label="Foto da Etapa 3"><div class="carousel-track">
+            <figure class="carousel-slide"><img src="img/dados/amplitude-mola.jpg" alt="Mola suspensa ao lado de uma régua milimetrada para medir a amplitude inicial."><figcaption>Montagem experimental da Etapa 3: mola suspensa ao lado da régua para ajuste e leitura da amplitude inicial.</figcaption></figure>
           </div></div>
         </section>
       </section>
@@ -347,6 +348,21 @@
           <div class="sim-visual-column"><div class="three-stage simulator-stage" data-three-scene="simulator" aria-label="Sistema massa-mola 3D controlado pelos parâmetros"><div class="stage-fallback">Carregando simulador 3D…</div></div><div class="sim-equation"><span>\(x(t) = A_0\cos(\omega t)\)</span><span>\(\omega = \sqrt{\frac{k}{m}}\)</span></div><div class="sim-chart-panel"><div class="chart-wrap"><canvas id="position-chart" role="img" aria-label="Posição em função do tempo"></canvas></div></div></div>
         </div>
         <div class="trials-panel reveal"><div class="panel-heading"><div><span class="micro-label">CADERNO VIRTUAL</span><h4>Ensaios registrados</h4></div><span class="mono" id="trial-count">0 ENSAIOS</span></div><div class="table-scroll"><table class="trials-table"><thead><tr><th>Ensaio</th><th>m (kg)</th><th>k (N/m)</th><th>A0 (cm)</th><th>T (s)</th><th>f (Hz)</th><th>10T (s)</th></tr></thead><tbody id="trials-body"><tr class="empty-row" id="trials-empty"><td colspan="7">Ajuste os parâmetros e registre seu primeiro ensaio.</td></tr></tbody></table></div></div>
+      </section>
+
+      <!-- ENCERRAMENTO — DOCUMENTAÇÃO OFICIAL -->
+      <section class="document-section section-shell" id="documentacao">
+        <article class="document-card reveal">
+          <span class="document-seal">DOCUMENTO ACADÊMICO OFICIAL • IFMS</span>
+          <div class="document-copy">
+            <h2>Relatório Experimental Completo <em>(Versão PDF)</em></h2>
+            <p>Acesse ou baixe o documento acadêmico completo (18 páginas) contendo a fundamentação teórica detalhada, tabelas de coleta, análise de incertezas, linearizações gráficas e conclusão oficial do grupo.</p>
+          </div>
+          <div class="document-actions">
+            <a class="button button-light" href="relatorio-massa-mola.pdf" target="_blank" rel="noopener noreferrer">Visualizar PDF no Navegador <span aria-hidden="true">↗</span></a>
+            <a class="button document-button-secondary" href="relatorio-massa-mola.pdf" download="Relatorio-Experimental-Massa-Mola-IFMS.pdf">Baixar Relatório (.PDF) <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
       </section>
     </main>
     <template id="table-zoom-controls">
